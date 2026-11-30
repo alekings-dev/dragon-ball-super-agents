@@ -198,5 +198,11 @@ export function ultimoTexto(mensajes: readonly MensajeLike[]): { id?: string; te
 
 /** Mismo criterio de bloqueo que `hooks/agente-termina.sh` y `hooks/evento.sh`. */
 export function tieneBloqueo(texto: string): boolean {
-  return /\*\*Bloquea\*\*|nuevos: [1-9]|❌|[Nn]o integré/.test(texto)
+  return texto
+    .split("\n")
+    .some(
+      (linea) =>
+        !/\*\*Bloquea:?\*\*:? *(ningun|nada|no hay|0)/i.test(linea) &&
+        /^[\s#]*(([-*]|\d+\.)\s+)?\*\*Bloquea:?\*\*|nuevos: [1-9]|❌|[Nn]o integré/.test(linea),
+    )
 }

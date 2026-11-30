@@ -14,7 +14,9 @@ evento=$(printf '%s' "$input" | jq -c --arg t "$(date +%s)000" '
     elif $h == "SubagentStop" then
       (.last_assistant_message // "") as $m
       | { t: ($t|tonumber), tipo: "fin", rol: (.agent_type // "" | sub("^equipo-dbs:"; "")), proyecto: $proyecto,
-          bloqueo: ($m | test("\\*\\*Bloquea\\*\\*|nuevos: [1-9]|❌|[Nn]o integré")) }
+          bloqueo: ($m | split("\n") | any(
+            (test("\\*\\*Bloquea:?\\*\\*:? *(ningun|nada|no hay|0)"; "i") | not)
+            and test("^[\\s#]*(([-*]|[0-9]+\\.)\\s+)?\\*\\*Bloquea:?\\*\\*|nuevos: [1-9]|❌|[Nn]o integré"))) }
     else empty end
   | select(.rol != "")' 2>/dev/null)
 [ -n "$evento" ] || exit 0

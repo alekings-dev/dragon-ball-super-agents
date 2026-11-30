@@ -70,5 +70,8 @@ test("tieneBloqueo replica el criterio de los hooks", () => {
   assert.equal(tieneBloqueo("**Bloquea**: falta autorización"), true)
   assert.equal(tieneBloqueo("Regresión e2e: 24 pasan, 2 fallan (nuevos: 1)"), true)
   assert.equal(tieneBloqueo("No integré por conflictos"), true)
+  assert.equal(tieneBloqueo("Hecho:\n- **Bloquea** (A.java:3): sin autorización"), true)
+  assert.equal(tieneBloqueo("No encontré nada que **Bloquea**. Hay un **Debería**."), false)
+  assert.equal(tieneBloqueo("- **Bloquea:** ninguno"), false)
   assert.equal(tieneBloqueo("Todo en verde"), false)
 })
