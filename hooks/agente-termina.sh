@@ -28,9 +28,11 @@ esac
 . "$(dirname "$0")/turno.sh"
 esperar_turno || exit 0
 
-# Bloqueo: Freezer con hallazgo «Bloquea», QA con fallos nuevos o ❌, o cualquier rol que diga que no integró.
+# Bloqueo: hallazgo «Bloquea» (encabeza la línea; «No hay nada que **Bloquea**» o «**Bloquea:** ninguno» no cuentan),
+# QA con fallos nuevos o ❌, o cualquier rol que diga que no integró.
 audio="$(dirname "$0")/voces/$agente.mp3"
-if printf '%s' "$mensaje" | grep -qE '\*\*Bloquea\*\*|nuevos: [1-9]|❌|[Nn]o integré'; then
+if printf '%s\n' "$mensaje" | grep -viE '\*\*Bloquea:?\*\*:? *(ningun|nada|no hay|0)' |
+   grep -qE '^[[:space:]#]*(([-*]|[0-9]+\.)[[:space:]]+)?\*\*Bloquea:?\*\*|nuevos: [1-9]|❌|[Nn]o integré'; then
   afplay /System/Library/Sounds/Sosumi.aiff 2>/dev/null
   frase="¡Alerta! $frase Hay un bloqueo."
   audio="$(dirname "$0")/voces/$agente-alerta.mp3"

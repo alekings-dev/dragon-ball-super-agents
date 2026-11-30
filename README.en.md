@@ -8,6 +8,8 @@ A team of agents for [Claude Code](https://claude.com/claude-code), Cursor and [
 
 > Fan project, non-commercial. Dragon Ball and its characters belong to their owners (see [Credits](#credits)).
 >
+> **New in 0.10.3:** the blocker alert (voice, map and OpenCode) no longer fires when a report says there are no blockers. `**Bloquea**` only counts when it starts a line and is not followed by «ninguno».
+>
 > **New in 0.10.2:** in Claude Code, `producto` preloads `design:ux-copy` and `arquitecto` preloads `ponytail:ponytail-review`, as guides only. Both are optional: without the `design` or `ponytail` plugins the preload is skipped. OpenCode does not use them.
 >
 > **New in 0.10.1:** in Claude Code, `critico-diseno` preloads the `design:accessibility-review` skill (WCAG 2.1 AA) as a checklist. It is optional: without the `design` plugin the preload is skipped. OpenCode does not use it.
